@@ -9,8 +9,22 @@ group = project.maven_group
 
 repositories {
     maven {
-        name = 'Ladysnake Mods'
-        url = 'https://maven.ladysnake.org/releases'
+        name = 'QuiltMC'
+        url = 'https://maven.quiltmc.org/repository/release'
+        content {
+            includeGroup 'org.quiltmc.parsers'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Ladysnake Mods'
+                url = 'https://maven.ladysnake.org/releases'
+            }
+        }
+        filter {
+            includeGroup 'org.ladysnake.cardinal-components-api'
+        }
     }
 	maven {
         url 'https://jitpack.io'
@@ -24,10 +38,17 @@ repositories {
 	maven {
 		url "https://maven.siphalor.de/"
 	}
-	maven {
-		name 'Xander Maven'
-		url 'https://maven.isxander.dev/releases'
-	}
+    exclusiveContent {
+        forRepository {
+            maven {
+                name 'Xander Maven'
+                url 'https://maven.isxander.dev/releases'
+            }
+        }
+        filter {
+            includeGroup 'dev.isxander'
+        }
+    }
 
 }
 
