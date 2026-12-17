@@ -3,7 +3,6 @@ package dev.custom.portals.blocks;
 import dev.custom.portals.config.CPSettings;
 import dev.custom.portals.data.CustomPortal;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
@@ -25,6 +24,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -320,7 +320,7 @@ public class PortalBlock extends Block implements EntityBlock, SimpleWaterlogged
    }
 
    @Override
-   public boolean canPlaceLiquid(@Nullable LivingEntity livingEntity, BlockGetter blockView, BlockPos blockPos, BlockState blockState, Fluid fluid) {
+   public boolean canPlaceLiquid(final @Nullable LivingEntity user, final BlockGetter level, final BlockPos pos, final BlockState state, final FluidState fluidState) {
       return false;
    }
 

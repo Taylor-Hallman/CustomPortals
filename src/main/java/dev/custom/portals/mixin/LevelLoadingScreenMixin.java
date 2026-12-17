@@ -1,7 +1,7 @@
 package dev.custom.portals.mixin;
 import dev.custom.portals.util.*;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
@@ -36,7 +36,7 @@ public abstract class LevelLoadingScreenMixin extends Screen {
     }
 
     @Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
-    public void extractBackground(GuiGraphicsExtractor drawContext, int i, int j, float f, CallbackInfo ci) {
+    public void extractBackground(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (ClientUtil.transitionBackgroundSpriteModel != null) {
             ClientUtil.isTransitioning = true;
             if (!packetSent) {
@@ -46,7 +46,7 @@ public abstract class LevelLoadingScreenMixin extends Screen {
             Identifier blockId = BuiltInRegistries.BLOCK.getKey(ClientUtil.transitionBackgroundSpriteModel);
             Identifier textureId = Identifier.fromNamespaceAndPath(blockId.getNamespace(), "block/" + blockId.getPath());
             TextureAtlasSprite sprite = this.minecraft.getAtlasManager().get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, textureId));
-            drawContext.blitSprite(RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND, sprite, 0, 0, drawContext.guiWidth(), drawContext.guiHeight());
+            graphics.blitSprite(GuiPipeline.OPAQUE_TEXTURED_BACKGROUND, sprite, 0, 0, graphics.guiWidth(), graphics.guiHeight());
             ci.cancel();
         }
     }

@@ -39,7 +39,7 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayer {
     }
 
     @Inject(method = "handlePortalTransitionEffect", at = @At("HEAD"), cancellable = true)
-    private void tickNausea(CallbackInfo ci) {
+    private void handlePortalTransitionEffect(final boolean active, CallbackInfo ci) {
         CustomPortal portal = ((EntityMixinAccess)this).getDestPortal();
         float f = 0.0F;
         if(((EntityMixinAccess)this).isInCustomPortal() && portal != null && this.portalProcess != null) {
@@ -60,7 +60,7 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayer {
             f = 0.0125F;
             this.portalProcess.setAsInsidePortalThisTick(false);
             ((EntityMixinAccess)this).notInCustomPortal();
-            this.portalEffectIntensity = Mth.clamp(this.portalEffectIntensity + f, 0.0F, 1.0F);
+            this.portalEffectIntensity = Math.clamp(this.portalEffectIntensity + f, 0.0F, 1.0F);
             this.processPortalCooldown();
             ci.cancel();
         }
